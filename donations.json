@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "awaiting-maintainer-wallet-setup",
+  "maintainer": "oifrenchfry",
+  "assets": [
+    {
+      "symbol": "XMR",
+      "network": "Monero mainnet",
+      "selection": "requested",
+      "enabled": false,
+      "address": null
+    },
+    {
+      "symbol": "XRP",
+      "network": "XRP Ledger mainnet",
+      "selection": "requested",
+      "enabled": false,
+      "address": null,
+      "requires_destination_tag": null,
+      "destination_tag": null
+    },
+    {
+      "symbol": "BTC",
+      "network": "Bitcoin mainnet",
+      "selection": "suggested",
+      "enabled": false,
+      "address": null
+    }
+  ]
+}

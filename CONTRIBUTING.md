@@ -23,3 +23,7 @@ transport DLL as an ICD, or claim a complete driver based on userspace tests.
 
 Original code is MIT. Retain upstream copyright and license notices. Clearly
 identify the licensing of any kernel code imported from other projects.
+See NOTICE.md for dependency boundaries. Funding changes must contain only public
+receiving details and must keep DONATE.md and donations.json consistent. Never
+commit wallet files, seeds or private keys, and never enable a payment destination
+before the maintainer confirms its exact address, network and any required tag.

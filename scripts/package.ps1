@@ -12,7 +12,7 @@ foreach ($binary in @('arc-port.exe', 'arc_win32_transport.dll')) {
     $source = Join-Path $projectRoot "out/$binary"
     if (Test-Path -LiteralPath $source) { Copy-Item -LiteralPath $source -Destination (Join-Path $stage 'out') }
 }
-foreach ($entry in @('README.md', 'LICENSE', 'arc.ps1', 'dependencies.json', 'docs', 'vr/README.md', 'driver/README.md', 'driver/status.json')) {
+foreach ($entry in @('README.md', 'LICENSE', 'NOTICE.md', 'DONATE.md', 'donations.json', 'arc.ps1', 'dependencies.json', 'docs', 'vr/README.md', 'driver/README.md', 'driver/status.json')) {
     $source = Join-Path $projectRoot $entry
     $destination = Join-Path $stage $entry
     New-Item -ItemType Directory -Path (Split-Path $destination -Parent) -Force | Out-Null

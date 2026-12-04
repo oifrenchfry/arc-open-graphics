@@ -19,7 +19,8 @@
   <a href="vr/README.md">VR guide</a> &nbsp;·&nbsp;
   <a href="driver/README.md">Driver roadmap</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp;
-  <a href="https://github.com/oifrenchfry/arc-open-graphics/actions">Builds</a>
+  <a href="https://github.com/oifrenchfry/arc-open-graphics/actions">Builds</a> &nbsp;·&nbsp;
+  <a href="DONATE.md">Support</a>
 </p>
 
 ---
@@ -141,6 +142,20 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Pick
 [a VR issue](https://github.com/oifrenchfry/arc-open-graphics/issues/new?template=vr.yml)
 or [a driver milestone](https://github.com/oifrenchfry/arc-open-graphics/issues/new?template=driver.yml).
 Fix shared graphics operations; use games as regression cases.
+
+## Support development
+
+[Crypto donation information →](DONATE.md) Monero and XRP are planned, with Bitcoin
+as an optional additional choice. Wallet setup is pending; no receiving addresses
+or live payment links are published yet. Donations are voluntary and separate from
+the project's MIT license.
+
+## License and notices
+
+Original project code and artwork are [MIT licensed](LICENSE), copyright 2026
+oifrenchfry and Arc Open Graphics contributors. [NOTICE.md](NOTICE.md) explains the
+scope, upstream dependencies, attribution and experimental status. Upstream
+licenses and proprietary SDK/firmware terms remain separate.
 
 ---
 

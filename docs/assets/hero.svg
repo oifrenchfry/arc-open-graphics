@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+  <title id="title">Arc Open Graphics</title>
+  <desc id="desc">An electric blue orbital mark on a dark technical grid. OpenXR today. Open drivers next.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071018"/><stop offset="1" stop-color="#11172d"/></linearGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#66ffe0"/><stop offset=".55" stop-color="#47bfff"/><stop offset="1" stop-color="#8580ff"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#248bd7" stop-opacity=".22"/><stop offset="1" stop-color="#248bd7" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#85baff" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="1600" height="560" rx="24" fill="url(#bg)"/>
+  <rect width="1600" height="560" rx="24" fill="url(#grid)"/>
+  <ellipse cx="1260" cy="270" rx="430" ry="360" fill="url(#halo)"/>
+  <path d="M64 54h36M64 54v36M1536 506h-36M1536 506v-36" stroke="#5ce8dc" stroke-opacity=".55" fill="none"/>
+  <text x="96" y="101" font-family="Consolas,monospace" font-size="16" letter-spacing="4" fill="#69f3d8">COMMUNITY GRAPHICS / INTEL ARC A770</text>
+  <text x="90" y="225" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="104" letter-spacing="-5" fill="#f2f7ff">ARC OPEN</text>
+  <text x="90" y="326" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="104" letter-spacing="-5" fill="#f2f7ff">GRAPHICS<tspan fill="#69f3d8">.</tspan></text>
+  <text x="96" y="385" font-family="Segoe UI,Arial,sans-serif" font-size="26" fill="#a3b5ce">OpenXR today. Open drivers next.</text>
+  <g transform="translate(96 434)" font-family="Consolas,monospace" font-size="14" letter-spacing="1.2">
+    <rect width="197" height="40" rx="20" fill="#69f3d8" fill-opacity=".1" stroke="#69f3d8" stroke-opacity=".35"/>
+    <circle cx="21" cy="20" r="4" fill="#69f3d8"/><text x="37" y="25" fill="#a6ffe9">VR LAYER / ALPHA</text>
+    <rect x="213" width="266" height="40" rx="20" fill="#9b9aff" fill-opacity=".09" stroke="#9b9aff" stroke-opacity=".3"/>
+    <circle cx="235" cy="20" r="4" fill="#a9a1ff"/><text x="251" y="25" fill="#cbc8ff">FULL DRIVER / RESEARCH</text>
+  </g>
+  <g transform="translate(1228 270)">
+    <circle r="186" fill="none" stroke="#acd9ff" stroke-opacity=".08"/>
+    <circle r="152" fill="none" stroke="#acd9ff" stroke-opacity=".08" stroke-dasharray="2 12"/>
+    <path d="M-132 102A167 167 0 1 1 143 86" fill="none" stroke="url(#arc)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M-111 85L-3-114L107 85" fill="none" stroke="#ecf8ff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-49 28H50" stroke="#66ffe0" stroke-width="17" stroke-linecap="round"/>
+    <ellipse rx="233" ry="58" transform="rotate(-26)" fill="none" stroke="#61e7ea" stroke-width="2" stroke-opacity=".55"/>
+    <circle cx="208" cy="-100" r="7" fill="#73ffe1"/>
+    <path d="M-230 164h92m-92 7h52m221-333h73" stroke="#65e6e4" stroke-opacity=".4"/>
+  </g>
+  <text x="1532" y="477" text-anchor="end" font-family="Consolas,monospace" font-size="12" letter-spacing="3" fill="#7d91ad">WINDOWS x64 / OPEN SOURCE</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "mesa": {
+    "repository": "https://gitlab.freedesktop.org/mesa/mesa.git",
+    "commit": "8f279bbf29a75e420c8929521dec1698e8efa9bb",
+    "usage": "Port source reference. ANV is not linked into the current Windows executable."
+  },
+  "vulkanHeaders": {
+    "repository": "https://github.com/KhronosGroup/Vulkan-Headers.git",
+    "commit": "ca4ece43971296ea761ab4d80425b2bdc142db71"
+  },
+  "openxrSdk": {
+    "repository": "https://github.com/KhronosGroup/OpenXR-SDK.git",
+    "commit": "24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8"
+  },
+  "windowsSdk": {
+    "packages": ["Microsoft.Windows.SDK.CPP", "Microsoft.Windows.SDK.CPP.x64"],
+    "version": "10.0.28000.3231"
+  }
+}

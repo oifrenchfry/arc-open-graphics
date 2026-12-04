@@ -1,0 +1,19 @@
+name: Full driver development
+description: Track work on the independent A770 KMD or userspace driver
+body:
+  - type: textarea
+    attributes:
+      label: Component and milestone
+      description: KMD, project ABI, ANV port, presentation, graphics API or firmware dependency.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Technical basis
+      description: Link public hardware documentation, relevant open source code, or reproducible measurements. Distinguish findings from hypotheses.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Acceptance test
+      description: What observable behavior will establish that this component works?

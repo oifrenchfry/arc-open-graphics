@@ -1,0 +1,10 @@
+{
+  "file_format_version": "1.0.0",
+  "api_layer": {
+    "name": "XR_APILAYER_ARC_vr_compat",
+    "library_path": ".\\arc_vr_layer.dll",
+    "api_version": "1.0",
+    "implementation_version": "1",
+    "description": "Arc VR: OpenXR tracing and optional Vulkan queue serialization"
+  }
+}

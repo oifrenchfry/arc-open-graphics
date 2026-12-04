@@ -53,3 +53,21 @@ is not headset compatibility evidence.
 The full-driver track now explicitly targets an independent open WDDM KMD and open
 userspace stack. Its unimplemented status is in `driver/status.json`; build/run
 requests report unavailable instead of returning the existing-driver test harness.
+
+## Independent kernel foundation
+
+The driver track now builds a real unsigned Native AMD64 kernel image with the
+official WDK 10.0.28000.3231. Kernel and shared-core compilation use warnings as
+errors, and the image retains stack-cookie support. PE inspection checks its
+architecture, Native subsystem, ASLR/NX flags and kernel-only imports.
+
+The shared C core passes tests for A770 identity, 32/40/48/64-bit resource lengths,
+translated/reordered BAR resources, overlapping/overflowing/undersized ranges,
+fixed ABI layout/versioning, in-place/unaligned buffers and 10,000 deterministic
+malformed-request mutations. These are host tests on synthetic input.
+The current driver-core run passes 11,902 checks. The complete local CMake suite
+passes all five tests, including the existing OpenXR and launcher regression tests.
+
+DriverEntry deliberately refuses registration during bring-up. The kernel callbacks
+have not been executed, the image has not been loaded or installed, and no hardware
+initialization, firmware operation, GPU execution, rendering or VR fix is verified.

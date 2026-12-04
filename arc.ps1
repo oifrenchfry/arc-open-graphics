@@ -15,9 +15,13 @@ if ($Track -eq 'driver') {
     if ($Action -eq 'prepare') {
         & (Join-Path $projectRoot 'scripts/fetch-sources.ps1') -Track driver
         if (!$?) { throw 'Driver source preparation failed.' }
+        & (Join-Path $projectRoot 'scripts/bootstrap-sdk.ps1')
+        & (Join-Path $projectRoot 'scripts/bootstrap-wdk.ps1')
         return
     }
-    throw 'Independent WDDM KMD and open UMD are not implemented. See driver/README.md. Use scripts/build.ps1 -Track driver-tools for the existing-driver development harness.'
+    if ($Action -eq 'build') { & (Join-Path $projectRoot 'scripts/build-driver.ps1'); return }
+    if ($Action -eq 'test') { & (Join-Path $projectRoot 'scripts/build-driver.ps1') -Test; return }
+    throw 'The kernel milestone is compile-only and deliberately refuses registration. Hardware initialization and open UMD are not implemented; no install/run path is available.'
 }
 switch ($Action) {
     'status' {

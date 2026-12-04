@@ -1,13 +1,18 @@
 {
   "track": "independent-open-driver",
   "hardwareTarget": "Intel Arc A770 / DG2, Windows x64",
-  "status": "design-and-research",
+  "status": "compile-verified-kernel-foundation",
   "runnable": false,
   "installable": false,
   "usesIntelWindowsKernelDriverInFinalDesign": false,
   "firmware": "Intel GPU firmware remains a separate dependency; replacement is not implemented",
   "components": {
-    "wddmKernelDriver": "not-implemented",
+    "wddmKernelDriver": "compile-only-shell-registration-blocked",
+    "pciIdentityValidation": "implemented-core-tested",
+    "barResourcePlanning": "implemented-core-tested-kernel-glue-not-hardware-tested",
+    "userspaceKernelQueryAbi": "implemented-core-tested-not-live",
+    "hardwareInitialization": "not-implemented",
+    "gpuSubmission": "not-implemented",
     "anvWindowsUserspaceDriver": "not-implemented",
     "direct3dUserspaceDriver": "not-implemented",
     "openglUserspaceDriver": "not-implemented",
@@ -17,7 +22,16 @@
   "availableDevelopmentTools": [
     "DXGI/D3DKMT adapter and device access through installed Intel driver",
     "Bidirectional D3D11/Vulkan shared stereo texture verification",
-    "Pinned Mesa ANV source reference"
+    "Pinned Mesa ANV source reference",
+    "Unsigned independent WDDM compile-only kernel image",
+    "Shared C driver core and malformed-request tests"
   ],
-  "nextMilestone": "Independent WDDM miniport design and device/firmware initialization implementation"
+  "kernelImage": {
+    "path": "out/driver/arc_kmd.sys",
+    "signed": false,
+    "loadedOrInstalled": false,
+    "registrationGate": "STATUS_NOT_SUPPORTED until the mandatory WDDM callback contract is complete",
+    "hardwareValidated": false
+  },
+  "nextMilestone": "Complete WDDM callback contract, then implement and lab-validate read-only MMIO and hardware/firmware initialization"
 }

@@ -30,7 +30,7 @@
 | --- | --- |
 | An opt-in OpenXR API layer for your existing Windows graphics setup. | An independent open WDDM kernel driver and open userspace graphics stack. |
 | Session, swapchain and frame tracing. Experimental Vulkan synchronization workaround. | A770 initialization, GPU memory, queues, recovery, ANV integration and presentation. |
-| **Alpha: builds and can be launched.** Uses the installed Intel driver. | **Research: implementation ahead.** The final design replaces Intel's Windows driver. |
+| **Alpha: builds and can be launched.** Uses the installed Intel driver. | **Bring-up: kernel shell compiles.** Hardware initialization and GPU execution remain ahead. |
 | [Run the layer →](vr/README.md) | [Explore the driver project →](driver/README.md) |
 
 > [!IMPORTANT]
@@ -88,10 +88,14 @@ not part of the final architecture.
 ```powershell
 .\arc.ps1 -Track driver -Action status
 .\arc.ps1 -Track driver -Action prepare
+.\arc.ps1 -Track driver -Action build
+.\arc.ps1 -Track driver -Action test
 ```
 
-`prepare` fetches pinned Mesa source. Build/run requests report unavailable until
-the replacement components exist. The project's status is
+`prepare` fetches pinned Mesa source plus the project-local SDK/WDK. `build` produces
+an unsigned, compile-only kernel image; `test` checks the shared C driver core.
+The miniport deliberately refuses registration, and `run` remains unavailable.
+The project's status is
 [machine-readable](driver/status.json), and the
 [driver roadmap](driver/README.md) spells out the implementation boundary.
 
@@ -100,6 +104,7 @@ the replacement components exist. The project's status is
 - [x] Native Windows build, opt-in launcher and OpenXR API-layer foundation.
 - [x] Automated loader-chain, dispatch, lifetime and process-launch tests.
 - [x] Hardware-verified bidirectional D3D11/Vulkan stereo-image sharing.
+- [x] Compile-only native WDDM kernel foundation, PCI/BAR validation and versioned query ABI.
 - [ ] Verify the VR layer and optional workaround on live headsets.
 - [ ] Implement the independent A770 WDDM kernel driver.
 - [ ] Bring up GPU memory, command submission, synchronization and recovery.

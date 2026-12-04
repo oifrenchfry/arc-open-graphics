@@ -4,17 +4,29 @@ Goal: replace the Windows host graphics stack for Arc A770 with open source code
 including an independent WDDM kernel driver and open userspace graphics drivers.
 Intel's proprietary Windows kernel driver is not part of the final design.
 
-**Status: design/research. There is no runnable replacement driver or installable
-driver package.** The project does not ship an empty `.sys` or fake Vulkan ICD.
-Firmware is a separate dependency; a blob-free firmware replacement is not claimed.
+**Status: compile-verified kernel foundation.** The build now produces an unsigned
+native x64 `.sys` containing the independent WDDM shell and shared driver core.
+DriverEntry deliberately refuses registration while the callback contract is
+incomplete. Hardware initialization, GPU execution and the ANV UMD are not available.
+There is no installation package. Firmware remains a separate dependency.
 
 ```powershell
 ./arc.ps1 -Track driver -Action status
 ./arc.ps1 -Track driver -Action prepare
+./arc.ps1 -Track driver -Action build
+./arc.ps1 -Track driver -Action test
 ```
 
-`prepare` retrieves pinned Mesa source. It does not install a driver. `build`,
-`test`, and `run` fail explicitly until independent driver components exist.
+`prepare` retrieves pinned Mesa source plus matching official SDK/WDK packages into
+the workspace. `build` compiles the kernel milestone and its host tests. `test`
+also executes the shared-core checks. The artifact is `out/driver/arc_kmd.sys`;
+no command loads, signs or installs it, and `run` explicitly reports unavailable.
+
+Implemented software includes A770 PCI identity checking, 32/40/48/64-bit resource
+length decoding, translated BAR0/BAR2 resource planning, and a pointer-free,
+versioned capability-query ABI. The kernel shell has typed WDDM callbacks for
+context lifetime, read-only PCI/resource discovery and that query. See the
+[kernel milestone](kmd/README.md) and [ABI contract](abi/README.md).
 
 Development tools that use the installed driver remain available separately:
 
@@ -43,9 +55,9 @@ stack. It is not a kernel driver and does not make the installed Intel stack ope
 
 ## Milestones
 
-1. Design a WDDM miniport, resource lifetime model, and userspace/kernel ABI using
-   Intel manuals and Linux i915/xe implementations as references. Select the WDK
-   version and define a separate-machine kernel testing setup.
+1. Complete the mandatory WDDM callback contract around the compile-verified
+   miniport foundation. Extend the initial userspace/kernel query ABI and define
+   an isolated lab test setup before attempting registration.
 2. Implement device initialization, firmware loading, interrupts, power transitions,
    and reset/recovery. Demonstrate initialization without treating unsupported
    callbacks as successful.

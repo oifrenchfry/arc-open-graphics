@@ -27,3 +27,25 @@ jobs:
           name: arc-vr-windows-x64
           path: out/ArcOpenGraphics-0.2.0-win64.zip
           if-no-files-found: error
+  kernel-foundation:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official project-local SDK and WDK
+        shell: pwsh
+        run: |
+          ./scripts/bootstrap-sdk.ps1
+          ./scripts/bootstrap-wdk.ps1
+      - name: Compile kernel image and test shared driver core
+        shell: pwsh
+        run: ./arc.ps1 -Track driver -Action test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arc-kmd-compile-only-unsigned
+          if-no-files-found: error
+          path: |
+            out/driver/arc_kmd.sys
+            out/driver/arc_kmd.map
+            out/driver/driver-core-tests.exe
+            driver/status.json
+            driver/kmd/README.md
